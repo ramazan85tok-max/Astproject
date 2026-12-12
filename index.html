@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сульфат аммония Казахстан</title>
+<meta name="claude:search" content="Сайт компании, которая продаёт и поставляет удобрение сульфат аммония по всему Казахстану: состав и паспорт качества, фасовка, нормы внесения по культурам, калькулятор потребности, сроки доставки по областям, помощь с субсидиями и форма заявки. Серно-жёлтый первый экран с огромной химической формулой и полосой массового состава, белые кристаллы. Похоже на промышленный лендинг агрохимического поставщика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sul:light-dark(#efd31b,#d8bd10);--ink:light-dark(#1f2421,#ecefe9);--onsul:#1f2421;
+--bg:light-dark(#f4f5f1,#151916);--paper:light-dark(#ffffff,#1d221e);
+--sage:light-dark(#9aa88a,#56634b);--mute:light-dark(#566057,#a6b0a5);
+--blue:light-dark(#2346a8,#8fa8ff);--line:light-dark(#d9ddd3,#2f362f);--dark:#1f2421}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Tektur,Onest,system-ui,sans-serif;line-height:1.05;margin:0 0 .45em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:auto}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;border:0;font:600 16px Onest,sans-serif;text-decoration:none;cursor:pointer;background:var(--dark);color:#fff}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+svg{max-width:100%}
+.scroll{overflow-x:auto}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--sul);color:var(--onsul);border-bottom:2px solid var(--onsul)}
+header .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{font:800 19px Tektur,sans-serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:500;border-radius:4px}
+nav a:hover{background:#1f242114}
+header .btn{min-height:42px;padding:0 18px;flex:none}
+@media(max-width:940px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--sul);color:var(--onsul);position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .txt{padding-bottom:clamp(36px,5vw,72px)}
+.hero p{font-size:clamp(17px,1.5vw,19px);max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:30px;font-size:15px}
+.hero .meta b{display:block;font:700 20px Tektur,sans-serif}
+.formula{position:relative}
+.formula .f{font:800 clamp(64px,11.5vw,168px)/.9 Tektur,sans-serif;letter-spacing:-.04em;white-space:nowrap;margin:0}
+.formula .f sub{font-size:.42em;vertical-align:-.05em;letter-spacing:0}
+.mass{display:flex;height:64px;margin-top:22px;border:2px solid var(--onsul);background:var(--onsul);gap:2px}
+.mass div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;overflow:hidden;white-space:nowrap;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.mass div:nth-child(2){animation-delay:.12s}.mass div:nth-child(3){animation-delay:.24s}.mass div:nth-child(4){animation-delay:.36s}
+@keyframes grow{from{transform:scaleX(0)}}
+.mass b{font:700 18px/1.1 Tektur,sans-serif}.mass span{font-size:13px}
+.mass .n{background:var(--sul)}.mass .s{background:#fff6a8}.mass .h{background:#fff;}.mass .o{background:#e4e8df}
+.mcap{font-size:14px;margin:10px 0 0}
+.crys{display:block;width:100%;height:clamp(120px,16vw,210px);margin-top:18px}
+
+/* product */
+.pros{margin:28px 0 0;padding:0;list-style:none}
+.pros li{padding:16px 0 16px 34px;border-top:1px solid var(--line);position:relative}
+.pros li::before{content:"";position:absolute;left:0;top:23px;width:16px;height:16px;background:var(--sul);transform:rotate(45deg)}
+.pros b{display:block;font-weight:600}
+.passport{background:var(--paper);border:2px solid var(--ink);padding:clamp(20px,3vw,34px)}
+.passport header{position:static;background:none;border:0;color:inherit;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:6px}
+.passport h3{margin:0;font-weight:700}
+.passport .std{font:500 15px Tektur,sans-serif;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td:last-child{font:600 16px Onest,sans-serif;white-space:nowrap;text-align:right;padding-right:0}
+th:last-child{text-align:right}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:2px solid var(--ink)}
+@media(max-width:720px){.packs{grid-template-columns:minmax(0,1fr)}}
+.pack{padding:24px 24px 8px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.pack svg{width:64px;height:70px}
+.pack b{font:700 20px Tektur,sans-serif;display:block;margin-bottom:4px}
+.pack p{font-size:15.5px;margin:0;color:var(--mute)}
+
+/* crops */
+.crops{background:var(--sage);color:#1f2421}
+.crops .lead{color:#2b332b}
+.rate{margin-top:28px}
+.rate .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 8em;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid #1f242130}
+.rate .bar{height:22px;position:relative;background:repeating-linear-gradient(90deg,#1f242122 0 1px,transparent 1px 12.5%)}
+.rate .bar i{position:absolute;top:0;bottom:0;background:#1f2421}
+.rate .v{font:600 15.5px Onest,sans-serif;text-align:right}
+.scale{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 8em;gap:16px;font-size:13px;margin-top:6px}
+.scale div{display:flex;justify-content:space-between}
+@media(max-width:600px){.rate .r{grid-template-columns:minmax(0,1fr) auto}.rate .bar{grid-column:1/-1;order:3}.scale{grid-template-columns:minmax(0,1fr)}.scale>span{display:none}}
+
+/* calc */
+.calc{background:var(--dark);color:#ecefe9}
+.calc .lead{color:#b8c2b6}
+label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}
+select,input,textarea{width:100%;min-height:50px;padding:10px 14px;font:16px Onest,sans-serif;border-radius:4px;border:2px solid #c9cec4;background:#fff;color:#1f2421}
+textarea{min-height:100px;resize:vertical}
+.calc select,.calc input{border-color:#4a524a}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+.res{border-left:2px solid var(--sul);padding-left:clamp(20px,3vw,40px)}
+@media(max-width:860px){.res{border-left:0;border-top:2px solid var(--sul);padding:28px 0 0}}
+.res .k{font-size:15px;color:#b8c2b6}
+.res .big{font:800 clamp(56px,8vw,104px)/1 Tektur,sans-serif;color:var(--sul);letter-spacing:-.03em;margin:4px 0 8px}
+.res dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:24px 0 0}
+.res dt{font-size:14px;color:#b8c2b6}.res dd{margin:2px 0 0;font:700 24px Tektur,sans-serif}
+.res .btn{margin-top:30px;background:var(--sul);color:#1f2421}
+
+/* delivery */
+.hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+@media(max-width:900px){.hubs{grid-template-columns:minmax(0,1fr)}}
+.hub h3{font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+.hub h3 span{display:block;font:400 14px Onest,sans-serif;color:var(--mute);margin-top:4px}
+.dl .r{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.dl .bar{grid-column:1/-1;height:6px;background:var(--line)}
+.dl .bar i{display:block;height:100%;background:var(--blue)}
+.dl .v{text-align:right;font-weight:600}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(36px,5vw,60px);padding-top:24px;border-top:2px solid var(--ink)}
+@media(max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ways{grid-template-columns:minmax(0,1fr)}}
+.ways b{display:block;font:700 18px Tektur,sans-serif;margin-bottom:4px}
+.ways p{font-size:15.5px;color:var(--mute);margin:0}
+
+/* subsidy */
+.sub{background:var(--paper);border-block:2px solid var(--ink)}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;padding:0 24px 24px 0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sul);color:#1f2421;font:700 18px Tektur,sans-serif;margin-bottom:14px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--ink)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-weight:600;margin-bottom:4px}
+.steps span{font-size:15.5px;color:var(--mute)}
+
+/* docs + faq */
+.docs{list-style:none;padding:0;margin:20px 0 0;columns:2 14em;column-gap:28px}
+.docs li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 32px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font:500 26px Tektur,sans-serif}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--mute)}
+
+/* contact */
+.contact{background:var(--sul);color:var(--onsul)}
+.contact .lead{color:#3a3f2a}
+.contact form{background:#fff;color:#1f2421;padding:clamp(20px,3vw,34px);border:2px solid #1f2421}
+.contact form .btn{margin-top:20px;width:100%}
+.cl{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:420px){.cl{grid-template-columns:minmax(0,1fr)}}
+.cl span{display:block;font-size:14px}
+.cl a,.cl strong{font:700 19px Tektur,sans-serif;text-decoration:none}
+.ok{display:none;margin-top:16px;background:#eef3e6;border-left:4px solid #3f6b2a;padding:14px 16px}
+.ok pre{white-space:pre-wrap;font:14.5px/1.5 Onest,sans-serif;margin:8px 0 12px}
+.ok button{min-height:44px;padding:0 16px;border-radius:4px;border:2px solid #1f2421;background:transparent;color:#1f2421;font:600 15px Onest,sans-serif;cursor:pointer}
+.err{color:#b3261e;font-size:14px;margin:6px 0 0;display:none}
+
+footer{background:var(--dark);color:#b8c2b6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer nav{display:flex;margin:0;gap:18px}
+footer a{text-decoration:none;padding:0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="in">
+<a class="logo" href="#top">СульфатАгро</a>
+<nav aria-label="Разделы">
+<a href="#product">Продукт</a><a href="#crops">Нормы</a><a href="#calc">Калькулятор</a><a href="#delivery">Доставка</a><a href="#subsidy">Субсидии</a><a href="#faq">Вопросы</a>
+</nav>
+<a class="btn" href="#contact">Запросить цену</a>
+</div>
+</header>
+
+<section class="hero band" id="top">
+<div class="wrap">
+<div class="txt">
+<h1>Сульфат аммония оптом с доставкой по Казахстану</h1>
+<p>Поставляем хозяйствам и дилерам азотно-серное удобрение: от одного биг-бэга до вагонных партий. Отгружаем со складов в Костанае, Астане и Шымкенте и готовим документы для субсидий.</p>
+<div class="cta"><a class="btn" href="#contact">Запросить цену</a><a class="btn line" href="#calc">Рассчитать объём</a></div>
+<div class="meta">
+<div><b>от 1 т</b>самовывоз со склада</div>
+<div><b>1–13 дней</b>доставка по областям</div>
+<div><b>ГОСТ 9097-82</b>паспорт на каждую партию</div>
+</div>
+</div>
+<div class="formula">
+<p class="f" aria-label="Формула сульфата аммония">(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></p>
+<div class="mass" role="img" aria-label="Массовый состав: азот 21,2%, сера 24,3%, водород 6,1%, кислород 48,4%">
+<div class="n" style="flex:21.2"><b>N 21,2%</b><span>азот</span></div>
+<div class="s" style="flex:24.3"><b>S 24,3%</b><span>сера</span></div>
+<div class="h" style="flex:6.1"><b>H</b></div>
+<div class="o" style="flex:48.4"><b>O 48,4%</b><span>кислород</span></div>
+</div>
+<p class="mcap">Теоретический массовый состав молекулы. В товарном продукте гарантируется не менее 21% азота.</p>
+<svg class="crys" viewBox="0 0 700 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 200 L700 200 L700 186 C560 176 420 182 300 178 C180 174 80 182 0 180Z" fill="#1f2421" opacity=".14"/>
+<g>
+<path d="M120 190 L150 90 L190 70 L215 170 Z" fill="#fff"/><path d="M190 70 L215 170 L240 160 L226 86Z" fill="#dfe4dc"/><path d="M150 90 L190 70 L226 86 L188 104Z" fill="#fffde8"/>
+<path d="M230 190 L262 40 L300 24 L330 176 Z" fill="#fff"/><path d="M300 24 L330 176 L362 168 L340 44Z" fill="#d6dbd2"/><path d="M262 40 L300 24 L340 44 L302 60Z" fill="#fffde8"/>
+<path d="M350 192 L372 116 L404 104 L420 186 Z" fill="#fff"/><path d="M404 104 L420 186 L444 180 L432 116Z" fill="#dfe4dc"/>
+<path d="M440 194 L478 64 L520 54 L540 184 Z" fill="#fff"/><path d="M520 54 L540 184 L574 174 L556 72Z" fill="#d6dbd2"/><path d="M478 64 L520 54 L556 72 L514 84Z" fill="#fffde8"/>
+<path d="M560 196 L580 140 L604 132 L618 192Z" fill="#fff"/><path d="M604 132 L618 192 L638 188 L628 140Z" fill="#dfe4dc"/>
+<path d="M40 196 L60 150 L84 142 L96 194Z" fill="#fff"/><path d="M84 142 L96 194 L116 190 L106 150Z" fill="#dfe4dc"/>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band" id="product">
+<div class="wrap">
+<div class="split">
+<div>
+<h2>Азот и сера в одной грануле</h2>
+<p class="lead">Сульфат аммония подходит для основного внесения и подкормок. Сера нужна рапсу, подсолнечнику и пшенице, чтобы строить белок: без неё азот усваивается хуже.</p>
+<ul class="pros">
+<li><b>Подкисляет щелочные почвы</b>На каштановых и солонцеватых почвах с pH выше 7 растения лучше берут фосфор и микроэлементы.</li>
+<li><b>Меньше потерь при поверхностном внесении</b>Аммонийный азот закрепляется почвой и улетучивается слабее, чем азот карбамида.</li>
+<li><b>Простое хранение</b>Слабо слёживается и не взрывоопасен: хранится под навесом, перевозится без особых условий.</li>
+<li><b>Совместим с туковыми смесями</b>Смешивается с калийными и фосфорными удобрениями перед внесением.</li>
+</ul>
+</div>
+<div class="passport">
+<header><h3>Паспорт качества</h3><span class="std">ГОСТ 9097-82</span></header>
+<div class="scroll"><table>
+<thead><tr><th>Показатель</th><th>Норма</th></tr></thead>
+<tbody>
+<tr><td>Азот в пересчёте на сухое вещество</td><td>не менее 21%</td></tr>
+<tr><td>Сера</td><td>около 24%</td></tr>
+<tr><td>Вода</td><td>не более 0,2–0,3%</td></tr>
+<tr><td>Свободная серная кислота</td><td>не более 0,03–0,05%</td></tr>
+<tr><td>Внешний вид</td><td>белые или сероватые кристаллы</td></tr>
+</tbody></table></div>
+<p class="note" style="margin:14px 0 0">Точные значения каждой партии указаны в паспорте производителя. Поставляем кристаллический и гранулированный продукт.</p>
+</div>
+</div>
+<div class="packs">
+<div class="pack">
+<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M12 12c0-9 9-10 10 0M42 12c0-9 9-10 10 0" stroke="currentColor" stroke-width="4" fill="none"/><path d="M10 12h44l-3 54H13z" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><rect x="20" y="30" width="24" height="18" fill="var(--sul)"/></svg>
+<div><b>Биг-бэг 1000 кг</b><p>Основная фасовка: грузится погрузчиком, хранится под навесом, удобно засыпать в сеялку.</p></div></div>
+<div class="pack">
+<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M16 8h32l6 58H10z" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><path d="M16 8q16 6 32 0" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="22" y="32" width="20" height="14" fill="var(--blue)"/></svg>
+<div><b>Мешок 50 кг</b><p>Для небольших хозяйств, теплиц и розницы. На паллетах по 1–1,5 т.</p></div></div>
+<div class="pack">
+<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M4 26h56l-6 26H10z" fill="var(--sage)" stroke="currentColor" stroke-width="2.5"/><path d="M14 26l10-12 12 6 10-8 8 14" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="60" r="6" fill="currentColor"/><circle cx="48" cy="60" r="6" fill="currentColor"/></svg>
+<div><b>Навалом</b><p>Вагоны-хопперы и самосвалы: самая низкая цена за тонну для крупных партий.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="band crops" id="crops">
+<div class="wrap">
+<h2>Сколько вносить под каждую культуру</h2>
+<p class="lead">Ориентировочные нормы сульфата аммония в физическом весе. Точную дозу агроном подбирает по анализу почвы и плановой урожайности. Наш специалист поможет с расчётом бесплатно.</p>
+<div class="rate" id="rate"></div>
+<div class="scale"><span></span><div><span>0</span><span>100</span><span>200</span><span>300</span><span>400 кг/га</span></div><span></span></div>
+<p class="note" style="color:#2b332b;margin-top:16px">Нормы справочные и не заменяют рекомендации агронома.</p>
+</div>
+</section>
+
+<section class="band calc" id="calc">
+<div class="wrap split">
+<div>
+<h2>Рассчитайте объём для вашего посева</h2>
+<p class="lead">Выберите культуру и укажите площадь. Норму можно поправить вручную по рекомендации агронома.</p>
+<label for="c-crop">Культура</label>
+<select id="c-crop"></select>
+<div class="row">
+<div><label for="c-area">Площадь, га</label><input id="c-area" type="number" min="1" step="1" value="500" inputmode="numeric"></div>
+<div><label for="c-rate">Норма, кг/га</label><input id="c-rate" type="number" min="10" step="5" value="125" inputmode="numeric"></div>
+</div>
+</div>
+<div class="res" aria-live="polite">
+<div class="k">Понадобится сульфата аммония</div>
+<div class="big" id="r-t">62,5 т</div>
+<dl>
+<div><dt>Биг-бэгов по 1 т</dt><dd id="r-bb">63</dd></div>
+<div><dt>Транспорт</dt><dd id="r-tr">1 вагон</dd></div>
+<div><dt>Азота на гектар</dt><dd id="r-n">26,3 кг</dd></div>
+<div><dt>Серы на гектар</dt><dd id="r-s">30 кг</dd></div>
+</dl>
+<a class="btn" href="#contact" id="r-go">Запросить цену на этот объём</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="delivery">
+<div class="wrap">
+<h2>Доставка во все 17 областей</h2>
+<p class="lead">Срок считается от оплаты до разгрузки у вас. Каждую область обслуживает ближайший склад. В сезон, с марта по май, сроки уточняйте у менеджера.</p>
+<div class="hubs" id="hubs"></div>
+<div class="ways">
+<div><b>Автотранспорт</b><p>Фуры по 20–22 т до хозяйства или элеватора. Разгрузка манипулятором или вашим погрузчиком.</p></div>
+<div><b>Железная дорога</b><p>Вагоны-хопперы по 60–70 т до ближайшей станции. Оформляем перевозку и следим за грузом.</p></div>
+<div><b>Самовывоз</b><p>Погрузка в день обращения по предварительной записи на любом из трёх складов.</p></div>
+<div><b>Оплата</b><p>Безналичный расчёт с НДС. Постоянным клиентам даём отсрочку, работаем с агрокредитами.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band sub" id="subsidy">
+<div class="wrap">
+<h2>Поможем получить субсидию</h2>
+<p class="lead">Государство возмещает сельхозпроизводителям часть стоимости минеральных удобрений, и сульфат аммония входит в перечень субсидируемых. Мы готовим документы, которые нужны для заявки.</p>
+<ol class="steps">
+<li><b>Договор</b><span>Согласуем объём, цену и сроки, подписываем договор поставки.</span></li>
+<li><b>Оплата и отгрузка</b><span>Отгружаем удобрение, передаём счёт-фактуру, накладные и паспорт качества.</span></li>
+<li><b>Пакет для субсидии</b><span>Готовим акты и подтверждения для подачи заявки на портале субсидий.</span></li>
+<li><b>Возмещение</b><span>Вы подаёте заявку и получаете возмещение части затрат.</span></li>
+</ol>
+<p class="note" style="margin-top:12px">Размер и порядок субсидирования устанавливает Министерство сельского хозяйства РК. Действующие нормативы уточняйте в акимате или у нашего менеджера.</p>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="wrap split">
+<div>
+<h2>Документы на каждую партию</h2>
+<p class="lead">Передаём вместе с товаром всё, что нужно бухгалтерии, складу и для субсидий.</p>
+<ul class="docs">
+<li>Паспорт качества</li><li>Сертификат соответствия</li><li>Свидетельство о госрегистрации</li><li>Счёт-фактура с НДС</li><li>Товарно-транспортная накладная</li><li>Паспорт безопасности</li>
+</ul>
+</div>
+<div>
+<h3 style="font-weight:700">Частые вопросы</h3>
+<details><summary>Чем сульфат аммония лучше карбамида или селитры?</summary><p>В нём кроме азота есть 24% серы, которой не хватает большинству почв. Аммонийный азот меньше теряется при поверхностном внесении, а подкисление полезно на щелочных почвах. Азота в нём меньше, чем в карбамиде, поэтому нормы внесения выше.</p></details>
+<details><summary>Когда лучше вносить?</summary><p>Основное внесение — осенью под зябь или весной под предпосевную культивацию. Подкормки — в фазу кущения зерновых и стеблевания рапса. Озимым часть нормы дают весной по мерзлоталой почве.</p></details>
+<details><summary>Можно ли вносить на кислых почвах?</summary><p>На кислых почвах с pH ниже 5,5 его применяют вместе с известкованием или заменяют другой формой азота. На большинстве почв Северного и Центрального Казахстана pH нейтральный или щелочной, и ограничений нет.</p></details>
+<details><summary>Какая минимальная партия?</summary><p>Самовывоз — от 1 тонны. Доставка автотранспортом — от 20 тонн, по железной дороге — от вагона, около 60 тонн. Для меньших объёмов подберём попутную машину.</p></details>
+<details><summary>Как хранить удобрение?</summary><p>В сухом закрытом складе или под навесом на поддонах. Биг-бэги можно ставить в два яруса. При защите от влаги срок хранения не ограничен.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap split">
+<div>
+<h2>Запросите цену с доставкой</h2>
+<p class="lead">Менеджер перезвонит в течение рабочего дня и посчитает стоимость до вашей станции или хозяйства.</p>
+<ul class="cl">
+<li><span>Телефон</span><a href="tel:+77015550123">+7 701 555 01 23</a></li>
+<li><span>Почта</span><a href="mailto:sales@sulfatagro.kz">sales@sulfatagro.kz</a></li>
+<li><span>Офис</span><strong>Костанай, ул. Байтурсынова, 1</strong></li>
+<li><span>Работаем</span><strong>Пн–Сб, 8:00–19:00</strong></li>
+</ul>
+<p class="note" style="color:#3a3f2a;margin-top:20px">Название, контакты и адреса складов — примеры, замените их на свои.</p>
+</div>
+<form id="f" novalidate>
+<label for="f-name">Имя и хозяйство</label><input id="f-name" autocomplete="name" placeholder="Например, Асхат, ТОО «Жер»">
+<p class="err" id="e-name">Укажите имя, чтобы менеджер знал, как к вам обращаться.</p>
+<div class="row">
+<div><label for="f-phone">Телефон</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"><p class="err" id="e-phone">Укажите телефон для обратного звонка.</p></div>
+<div><label for="f-region">Область</label><select id="f-region"></select></div>
+</div>
+<div class="row">
+<div><label for="f-vol">Объём, т</label><input id="f-vol" type="number" min="1" inputmode="numeric" value="63"></div>
+<div><label for="f-pack">Фасовка</label><select id="f-pack"><option>Биг-бэг 1000 кг</option><option>Мешок 50 кг</option><option>Навалом</option></select></div>
+</div>
+<label for="f-msg">Комментарий</label><textarea id="f-msg" placeholder="Станция назначения, сроки, нужна ли помощь с субсидией"></textarea>
+<button class="btn" type="submit">Сформировать заявку</button>
+<div class="ok" id="ok" role="status"><b>Заявка сформирована.</b> На этой демо-странице форма ещё не подключена: скопируйте текст и отправьте его в WhatsApp или на почту.<pre id="ok-t"></pre><button type="button" id="ok-c">Скопировать заявку</button></div>
+</form>
+</div>
+</section>
+
+<footer class="band" style="padding-block:30px">
+<div class="wrap">
+<span>© 2026 СульфатАгро. Сульфат аммония оптом по Казахстану</span>
+<nav aria-label="Нижнее меню"><a href="#product">Продукт</a><a href="#delivery">Доставка</a><a href="#subsidy">Субсидии</a><a href="#contact">Контакты</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const crops=[
+ ['Яровая пшеница',100,150],['Озимая пшеница',150,250],['Ячмень',100,150],['Рапс',200,300],
+ ['Подсолнечник',100,200],['Кукуруза',150,250],['Картофель',250,350],['Сахарная свёкла',250,350],['Овощи',200,300],['Пастбища и сенокосы',100,200]];
+const hubs=[
+ ['Склад в Костанае','Север и запад',[['Костанайская',1,2],['Северо-Казахстанская',2,4],['Актюбинская',4,7],['Западно-Казахстанская',6,9],['Атырауская',8,11],['Мангистауская',10,13]]],
+ ['Склад в Астане','Центр и восток',[['Акмолинская и Астана',1,2],['Павлодарская',2,4],['Карагандинская',2,4],['Улытау',3,6],['Абай',4,7],['Восточно-Казахстанская',4,7]]],
+ ['Склад в Шымкенте','Юг',[['Туркестанская и Шымкент',1,2],['Жамбылская',2,4],['Кызылординская',3,5],['Алматинская и Алматы',3,6],['Жетісу',4,7]]]];
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
+
+$('rate').innerHTML=crops.map(([n,a,b])=>`<div class="r"><span>${n}</span><div class="bar"><i style="left:${a/4}%;width:${(b-a)/4}%"></i></div><span class="v">${a}–${b} кг/га</span></div>`).join('');
+$('hubs').innerHTML=hubs.map(([h,s,rs])=>`<div class="hub"><h3>${h}<span>${s}</span></h3><div class="dl">${rs.map(([n,a,b])=>`<div class="r"><span>${n}</span><span class="v">${a}–${b} дн.</span><div class="bar"><i style="width:${b/13*100}%"></i></div></div>`).join('')}</div></div>`).join('');
+$('c-crop').innerHTML=crops.map(([n,a,b],i)=>`<option value="${i}">${n}, ${a}–${b} кг/га</option>`).join('');
+$('f-region').innerHTML=hubs.flatMap(h=>h[2]).map(r=>r[0]).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>`<option>${n}</option>`).join('');
+
+function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+function calc(){
+ const area=Math.max(0,+$('c-area').value||0),rate=Math.max(0,+$('c-rate').value||0);
+ const t=area*rate/1000;
+ $('r-t').textContent=fmt(t,1)+' т';
+ $('r-bb').textContent=fmt(Math.ceil(t));
+ $('r-n').textContent=fmt(rate*.21,1)+' кг';
+ $('r-s').textContent=fmt(rate*.24,1)+' кг';
+ let tr='—';
+ if(t>0&&t<=22)tr='1 фура';
+ else if(t>22&&t<60){const k=Math.ceil(t/22);tr=k+' '+plural(k,'фура','фуры','фур')}
+ else if(t>=60){const k=Math.ceil(t/65);tr=k+' '+plural(k,'вагон','вагона','вагонов')}
+ $('r-tr').textContent=tr;
+ return t;
+}
+$('c-crop').addEventListener('change',e=>{const c=crops[e.target.value];$('c-rate').value=Math.round((c[1]+c[2])/2/5)*5;calc()});
+$('c-area').addEventListener('input',calc);$('c-rate').addEventListener('input',calc);
+$('r-go').addEventListener('click',()=>{$('f-vol').value=Math.ceil(calc());$('f-msg').value='Культура: '+crops[$('c-crop').value][0]+', площадь '+$('c-area').value+' га, норма '+$('c-rate').value+' кг/га'});
+calc();
+
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const nm=$('f-name'),ph=$('f-phone');let first=null;
+ for(const [el,er] of [[nm,'e-name'],[ph,'e-phone']]){const bad=!el.value.trim();$(er).style.display=bad?'block':'none';el.style.borderColor=bad?'#b3261e':'';if(bad&&!first)first=el}
+ if(first){first.focus();return}
+ $('ok-t').textContent=`Заявка на сульфат аммония\nКлиент: ${nm.value}\nТелефон: ${ph.value}\nОбласть: ${$('f-region').value}\nОбъём: ${$('f-vol').value} т, ${$('f-pack').value}\n${$('f-msg').value}`;
+ $('ok').style.display='block';
+});
+$('ok-c').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText($('ok-t').textContent);e.target.textContent='Заявка скопирована'}catch{e.target.textContent='Выделите текст и скопируйте вручную'}
+});
+}
+</script>
+</body>
+</html>

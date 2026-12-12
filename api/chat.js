@@ -1,7 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-// Ключ берётся из переменной окружения ANTHROPIC_API_KEY в настройках проекта Vercel.
-const client = new Anthropic();
+// Запросы идут через OpenRouter: его Anthropic-совместимый эндпоинт работает с официальным SDK Anthropic.
+// Ключ берётся из переменной окружения OPENROUTER_API_KEY в настройках проекта Vercel.
+// Модель можно сменить переменной AI_MODEL (точный id модели со страницы openrouter.ai/models).
+const MODEL = process.env.AI_MODEL || "anthropic/claude-opus-5.5";
+const client = new Anthropic({
+  baseURL: "https://openrouter.ai/api",
+  apiKey: null,
+  authToken: process.env.OPENROUTER_API_KEY,
+  defaultHeaders: { "HTTP-Referer": "https://sulfat-agro.vercel.app", "X-Title": "SulfatAgro" },
+});
 
 const SYSTEM = `Ты — ИИ-консультант компании «СульфатАгро», которая продаёт и поставляет удобрение сульфат аммония по всему Казахстану.
 
@@ -55,7 +63,7 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Используйте POST" });
   }
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.OPENROUTER_API_KEY) {
     return res.status(503).json({ error: "Консультант ещё не настроен: не задан ключ API." });
   }
   const messages = clean(req.body?.messages);
@@ -68,12 +76,9 @@ export default async function handler(req, res) {
   });
 
   try {
-    const stream = client.beta.messages.stream({
-      model: "claude-opus-5-5",
+    const stream = client.messages.stream({
+      model: MODEL,
       max_tokens: 4000,
-      output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       system: SYSTEM,
       messages,
     });
@@ -93,7 +98,7 @@ export default async function handler(req, res) {
     if (err instanceof Anthropic.RateLimitError) {
       res.write("\n\nКонсультант сейчас перегружен. Попробуйте через минуту или оставьте заявку в форме ниже.");
     } else if (err instanceof Anthropic.APIError) {
-      console.error("Claude API error", err.status, err.message);
+      console.error("AI API error", MODEL, err.status, err.message);
       res.write("\n\nНе удалось получить ответ. Попробуйте ещё раз или оставьте заявку в форме ниже.");
     } else {
       console.error(err);

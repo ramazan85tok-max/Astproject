@@ -5,6 +5,7 @@
 - `index.html` — сайт (статический, без сборки)
 - `img/` — фото из презентации
 - `api/chat.js` — ИИ-консультант (Vercel Function, OpenRouter). Нужна переменная окружения `OPENROUTER_API_KEY`; модель можно сменить через `AI_MODEL`.
+- `api/lead.js` — отправка заявок с формы в Telegram. Нужны переменные окружения `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`.
 - `index-old.html` — прежняя версия
 
 Сайт: https://sulfat-agro.vercel.app

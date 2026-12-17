@@ -174,6 +174,8 @@ textarea{min-height:100px;resize:vertical}
 .contact form h3{color:var(--deep)}
 .contact form .btn{margin-top:20px;width:100%;background:var(--deep);color:#fff}
 .err{color:#b3261e;font-size:14px;margin:6px 0 0;display:none}
+.sent{display:none;margin-top:16px;background:var(--pale);border-left:4px solid var(--green);padding:14px 16px;border-radius:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ok{display:none;margin-top:16px;background:var(--pale);border-left:4px solid var(--green);padding:14px 16px;border-radius:8px}
 .ok pre{white-space:pre-wrap;font:14.5px/1.5 "Golos Text",sans-serif;margin:8px 0 12px}
 .ok button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);font:600 15px "Golos Text",sans-serif;cursor:pointer}
@@ -363,9 +365,11 @@ footer a{text-decoration:none;color:#eef6e2}
 <div><label for="f-crop">Культура</label><select id="f-crop"></select></div>
 <div><label for="f-vol">Объём, т</label><input id="f-vol" type="number" min="1" inputmode="numeric" value="165"></div>
 </div>
+<div class="hp" aria-hidden="true"><label for="f-web">Сайт</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
 <label for="f-msg">Комментарий</label><textarea id="f-msg" placeholder="Сроки, место доставки, нужна ли помощь с субсидией"></textarea>
-<button class="btn" type="submit">Сформировать заявку</button>
-<div class="ok" id="ok" role="status"><b>Заявка сформирована.</b> Скопируйте текст и отправьте его на agrohimservice@mail.ru или по телефону +7 778 290 3504.<pre id="ok-t"></pre><button type="button" id="ok-c">Скопировать заявку</button></div>
+<button class="btn" type="submit" id="f-send">Отправить заявку</button>
+<div class="sent" id="sent" role="status"><b>Спасибо, заявка отправлена!</b> Мы свяжемся с вами в ближайшее время. Срочный вопрос — звоните: <a href="tel:+77782903504">+7 778 290 3504</a>.</div>
+<div class="ok" id="ok" role="status"><b>Не удалось отправить заявку автоматически.</b> Скопируйте текст и отправьте его на agrohimservice@mail.ru или по телефону +7 778 290 3504.<pre id="ok-t"></pre><button type="button" id="ok-c">Скопировать заявку</button></div>
 </form>
 </div>
 </section>
@@ -410,12 +414,19 @@ $('c-area').addEventListener('input',calc);$('c-rate').addEventListener('input',
 $('r-go').addEventListener('click',()=>{const c=crops[$('c-crop').value];$('f-vol').value=Math.ceil(calc());$('f-crop').value=c[0];$('f-msg').value=`Площадь ${$('c-area').value} га, норма ${$('c-rate').value} кг/га`});
 calc();
 
-$('f').addEventListener('submit',e=>{
+$('f').addEventListener('submit',async e=>{
  e.preventDefault();
- const nm=$('f-name'),ph=$('f-phone');let first=null;
+ const nm=$('f-name'),ph=$('f-phone'),btn=$('f-send');let first=null;
  for(const [el,er] of [[nm,'e-name'],[ph,'e-phone']]){const bad=!el.value.trim();$(er).style.display=bad?'block':'none';el.style.borderColor=bad?'#b3261e':'';if(bad&&!first)first=el}
  if(first){first.focus();return}
- $('ok-t').textContent=`Заявка на гранулированный сульфат аммония\nКлиент: ${nm.value}\nТелефон: ${ph.value}\nОбласть: ${$('f-region').value}\nКультура: ${$('f-crop').value}\nОбъём: ${$('f-vol').value} т\n${$('f-msg').value}`;
+ const d={name:nm.value,phone:ph.value,region:$('f-region').value,crop:$('f-crop').value,volume:$('f-vol').value,message:$('f-msg').value,website:$('f-web').value};
+ $('sent').style.display='none';$('ok').style.display='none';
+ btn.disabled=true;btn.textContent='Отправляем…';
+ let ok=false;
+ try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});ok=r.ok}catch{}
+ btn.disabled=false;btn.textContent='Отправить заявку';
+ if(ok){$('sent').style.display='block';$('f-msg').value='';return}
+ $('ok-t').textContent=`Заявка на гранулированный сульфат аммония\nКлиент: ${d.name}\nТелефон: ${d.phone}\nОбласть: ${d.region}\nКультура: ${d.crop}\nОбъём: ${d.volume} т\n${d.message}`;
  $('ok').style.display='block';
 });
 $('ok-c').addEventListener('click',async e=>{
